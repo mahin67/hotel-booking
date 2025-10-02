@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "Hotel Booking Full API",
+    "_postman_id": "c9c4e0f3-1234-4d89-baaa-2025",
+    "description": "Complete Postman collection for Hotel Booking & Management APIs with JWT for Admin and Customer roles.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Obtain JWT",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"adminpassword\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/token/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "token", ""]
+        }
+      }
+    },
+    {
+      "name": "Auth - Refresh JWT",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{ \"refresh\": \"<refresh_token_here>\" }" },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/token/refresh/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "token", "refresh", ""]
+        }
+      }
+    },
+    {
+      "name": "Rooms - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer <access_token>" }],
+        "url": {
+          "raw": "http://127.0.0.1:8000/rooms/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["rooms", ""]
+        }
+      }
+    },
+    {
+      "name": "Rooms - Create (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer <access_token>" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"room_no\": \"101\",\n  \"floor_no\": 1,\n  \"facilities\": \"AC, TV\",\n  \"remarks\": \"Near elevator\",\n  \"is_active\": true\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/rooms/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["rooms", ""]
+        }
+      }
+    },
+    {
+      "name": "Bookings - List (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer <access_token>" }],
+        "url": {
+          "raw": "http://127.0.0.1:8000/bookings/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["bookings", ""]
+        }
+      }
+    },
+    {
+      "name": "Bookings - Create (Customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer <access_token>" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"room\": 1,\n  \"check_in_date\": \"2025-10-05\",\n  \"check_out_date\": \"2025-10-10\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/bookings/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["bookings", ""]
+        }
+      }
+    },
+    {
+      "name": "Payments - List (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer <access_token>" }],
+        "url": {
+          "raw": "http://127.0.0.1:8000/payments/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["payments", ""]
+        }
+      }
+    },
+    {
+      "name": "Payments - Create (Customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer <access_token>" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"booking\": 1,\n  \"amount\": 5000.00,\n  \"transaction_ref\": \"TRX123456\",\n  \"transaction_type\": \"CASH\",\n  \"is_active\": true\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/payments/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["payments", ""]
+        }
+      }
+    },
+    {
+      "name": "Bills - List (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer <access_token>" }],
+        "url": {
+          "raw": "http://127.0.0.1:8000/bills/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["bills", ""]
+        }
+      }
+    },
+    {
+      "name": "Bills - Create (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer <access_token>" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user\": 2,\n  \"booking\": 1,\n  \"is_discount\": true,\n  \"discount_amount\": 500,\n  \"discount_rate\": 10.0,\n  \"is_active\": true\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/bills/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["bills", ""]
+        }
+      }
+    },
+    {
+      "name": "Users - List (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer <access_token>" }],
+        "url": {
+          "raw": "http://127.0.0.1:8000/users/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["users", ""]
+        }
+      }
+    },
+    {
+      "name": "Forces - List (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer <access_token>" }],
+        "url": {
+          "raw": "http://127.0.0.1:8000/forces/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["forces", ""]
+        }
+      }
+    },
+    {
+      "name": "Ranks - List (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer <access_token>" }],
+        "url": {
+          "raw": "http://127.0.0.1:8000/ranks/",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["ranks", ""]
+        }
+      }
+    }
+  ]
+}
